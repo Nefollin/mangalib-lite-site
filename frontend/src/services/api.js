@@ -138,6 +138,29 @@ export const mangaAPI = {
   getUserBookmarks: async () => {
     const response = await apiClient.get('/manga/user/bookmarks');
     return response.data;
+  },
+
+  createChapter: async (mangaId, chapterData) => {
+    const response = await apiClient.post(`/chapters/${mangaId}/chapters`, chapterData);
+    return response.data;
+  },
+
+  uploadPages: async (mangaId, chapterNumber, pageFiles) => {
+    const formData = new FormData();
+    pageFiles.forEach((file, index) => {
+      formData.append('pages', file);
+    });
+
+    const response = await apiClient.post(
+      `/chapters/${mangaId}/chapters/${chapterNumber}/pages`, 
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }
+    );
+    return response.data;
   }
 };
 
