@@ -58,8 +58,7 @@ def verify_token(token: str):
         )
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: AsyncIOMotorClient = None
+    credentials: HTTPAuthorizationCredentials = Depends(security)
 ) -> User:
     """Get current authenticated user"""
     from server import db  # Import here to avoid circular imports
