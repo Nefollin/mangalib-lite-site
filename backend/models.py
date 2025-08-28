@@ -4,21 +4,22 @@ from datetime import datetime
 from bson import ObjectId
 import uuid
 
-# Custom ObjectId field for Pydantic
+# Custom ObjectId field for Pydantic v2
 class PyObjectId(ObjectId):
     @classmethod
-    def __get_validators__(cls):
-        yield cls.validate
+    def __get_pydantic_core_schema__(cls, source_type, handler):
+        return {
+            "type": "str",
+            "python_name": cls.__name__,
+        }
 
     @classmethod
     def validate(cls, v):
-        if not ObjectId.is_valid(v):
-            raise ValueError("Invalid objectid")
-        return ObjectId(v)
-
-    @classmethod
-    def __get_pydantic_json_schema__(cls, field_schema):
-        field_schema.update(type="string")
+        if isinstance(v, ObjectId):
+            return v
+        if isinstance(v, str) and ObjectId.is_valid(v):
+            return ObjectId(v)
+        raise ValueError("Invalid ObjectId")
 
 # Reading Progress Model
 class ReadingProgress(BaseModel):
