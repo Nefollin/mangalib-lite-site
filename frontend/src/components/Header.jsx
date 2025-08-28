@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Menu, Moon, Sun, MessageCircle, User } from 'lucide-react';
+import { Search, Menu, Moon, Sun, MessageCircle, User, ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import {
@@ -33,8 +33,10 @@ const Header = () => {
         <nav className="hidden md:flex items-center space-x-6">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="text-[#2d2d2d] hover:text-[#ff6b35] hover:bg-transparent">
-                📚 Каталог
+              <Button variant="ghost" className="text-[#2d2d2d] hover:text-[#ff6b35] hover:bg-transparent flex items-center">
+                <span className="mr-1">📚</span>
+                Каталог
+                <ChevronDown className="h-4 w-4 ml-1" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-48">
@@ -53,7 +55,7 @@ const Header = () => {
               placeholder="Поиск"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 w-64 bg-white border-[#e8e4dc] focus:border-[#ff6b35]"
+              className="pl-10 w-64 bg-white border-[#e8e4dc] focus:border-[#ff6b35] focus:ring-1 focus:ring-[#ff6b35]"
             />
           </div>
 
@@ -87,7 +89,7 @@ const Header = () => {
             {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
 
-          <Button className="bg-[#ff6b35] hover:bg-[#e55a2b] text-white px-4 py-2 rounded-md">
+          <Button className="bg-[#ff6b35] hover:bg-[#e55a2b] text-white px-4 py-2 rounded-md transition-colors">
             <User className="h-4 w-4 mr-2" />
             Вход | Регистрация
           </Button>
