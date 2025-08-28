@@ -75,7 +75,7 @@ class Chapter(BaseModel):
 
 # Manga Model
 class Manga(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
+    id: Optional[str] = Field(default_factory=lambda: str(ObjectId()), alias="_id")
     title: str = Field(..., min_length=1, max_length=200)
     title_original: Optional[str] = None
     description: str = ""
