@@ -295,6 +295,8 @@ async def get_user_bookmarks(
     manga_list = []
     
     async for manga_doc in cursor:
+        # Convert ObjectId to string
+        manga_doc['_id'] = str(manga_doc['_id'])
         manga_list.append(Manga(**manga_doc))
     
     return manga_list
