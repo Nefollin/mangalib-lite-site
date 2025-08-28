@@ -30,7 +30,7 @@ class ReadingProgress(BaseModel):
 
 # User Model
 class User(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
+    id: Optional[str] = Field(default_factory=lambda: str(ObjectId()), alias="_id")
     username: str = Field(..., min_length=3, max_length=20)
     email: EmailStr
     password: str  # Will be hashed
