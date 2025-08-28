@@ -84,11 +84,10 @@ async def get_current_user(
 
 # Optional user dependency (for endpoints that work with/without auth)
 async def get_current_user_optional(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: AsyncIOMotorClient = None
+    credentials: HTTPAuthorizationCredentials = Depends(security)
 ) -> Optional[User]:
     """Get current user if authenticated, None otherwise"""
     try:
-        return await get_current_user(credentials, db)
+        return await get_current_user(credentials)
     except HTTPException:
         return None
