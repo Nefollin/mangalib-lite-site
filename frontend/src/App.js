@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import FeaturedCarousel from "./components/FeaturedCarousel";
 import NowReadingSection from "./components/NowReadingSection";
+import Footer from "./components/Footer";
 
 const Home = () => {
   return (
