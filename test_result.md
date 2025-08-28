@@ -244,17 +244,17 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Main page loading with manga carousel"
-    - "Manga cards display with covers and information"
     - "Floating '+' button functionality (TikTok-style)"
     - "Modal opening for create manga (login modal if not authenticated)"
-    - "Login/Registration button in header"
-    - "Sections display: Новинки, Набирающее популярность, Популярное"
-    - "Footer display with information"
-  stuck_tasks: []
+    - "Carousel navigation buttons"
+  stuck_tasks:
+    - "Floating '+' button functionality (TikTok-style)"
+    - "Modal opening for create manga (login modal if not authenticated)"
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     - agent: "testing"
     - message: "Starting comprehensive UI testing of MangaLIB application. Will test main page loading, manga carousel, cards, floating action button, modals, header login button, sections, and footer. Using Playwright for automated testing."
+    - agent: "testing"
+    - message: "TESTING COMPLETED: Most functionality working well. ✅ WORKING: Main page loads, manga cards display properly, login button in header works, manga card navigation works, all three sections display correctly, footer is properly structured. ❌ ISSUES: Floating action button does not trigger modal/expansion, carousel navigation buttons missing. Minor issue: placeholder images fail to load but fallback works."
