@@ -101,3 +101,124 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Протестируйте полнофункциональный сайт MangaLIB на http://localhost:3000. Проверить загрузку главной страницы, карусель манги, карточки манги, плавающую кнопку '+', модальные окна, кнопку входа/регистрации, клики по карточкам, разделы 'Новинки', 'Набирающее популярность', 'Популярное', и футер."
+
+frontend:
+  - task: "Main page loading with manga carousel"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Initial testing setup - need to verify main page loads with FeaturedCarousel component"
+
+  - task: "Manga cards display with covers and information"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/MangaCard.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test MangaCard component rendering with proper cover images and manga info"
+
+  - task: "Floating '+' button functionality (TikTok-style)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/upload/FloatingActionButton.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test floating action button at bottom center, expansion behavior, and modal opening"
+
+  - task: "Modal opening for create manga (login modal if not authenticated)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/upload/CreateMangaModal.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test modal behavior when clicking '+' button - should show login modal if not authenticated"
+
+  - task: "Login/Registration button in header"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test 'Вход | Регистрация' button in header opens login modal"
+
+  - task: "Manga card clicks for details navigation"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/MangaCard.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test clicking manga cards navigates to manga detail pages"
+
+  - task: "Sections display: Новинки, Набирающее популярность, Популярное"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/NowReadingSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test three sections in NowReadingSection component display properly with manga data"
+
+  - task: "Footer display with information"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Footer.jsx"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test footer displays with proper company info, categories, genres, and help sections"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Main page loading with manga carousel"
+    - "Manga cards display with covers and information"
+    - "Floating '+' button functionality (TikTok-style)"
+    - "Modal opening for create manga (login modal if not authenticated)"
+    - "Login/Registration button in header"
+    - "Sections display: Новинки, Набирающее популярность, Популярное"
+    - "Footer display with information"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+    - message: "Starting comprehensive UI testing of MangaLIB application. Will test main page loading, manga carousel, cards, floating action button, modals, header login button, sections, and footer. Using Playwright for automated testing."
