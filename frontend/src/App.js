@@ -1,15 +1,22 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import { Toaster } from "./components/ui/sonner";
 import Header from "./components/Header";
 import FeaturedCarousel from "./components/FeaturedCarousel";
 import NowReadingSection from "./components/NowReadingSection";
 import Footer from "./components/Footer";
 
 const Home = () => {
+  const handleSearch = (query) => {
+    console.log('Searching for:', query);
+    // TODO: Implement search functionality
+  };
+
   return (
     <div className="min-h-screen bg-[#faf9f6]">
-      <Header />
+      <Header onSearch={handleSearch} />
       
       <main className="max-w-7xl mx-auto px-4 py-8">
         {/* Featured Manga Carousel */}
@@ -51,13 +58,16 @@ const Home = () => {
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <AuthProvider>
+      <div className="App">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster />
+      </div>
+    </AuthProvider>
   );
 }
 
