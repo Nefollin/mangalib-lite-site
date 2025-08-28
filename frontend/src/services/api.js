@@ -153,11 +153,6 @@ export const chaptersAPI = {
     return response.data;
   },
 
-  createChapter: async (mangaId, chapterData) => {
-    const response = await apiClient.post(`/chapters/${mangaId}/chapters`, chapterData);
-    return response.data;
-  },
-
   uploadPages: async (mangaId, chapterNumber, pageFiles) => {
     const formData = new FormData();
     pageFiles.forEach((file, index) => {
