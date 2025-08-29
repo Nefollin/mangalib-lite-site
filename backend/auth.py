@@ -80,6 +80,9 @@ async def get_current_user(
             detail="Inactive user"
         )
     
+    # Convert ObjectId to string for Pydantic model
+    user_doc["_id"] = str(user_doc["_id"])
+    
     return User(**user_doc)
 
 # Optional user dependency (for endpoints that work with/without auth)
