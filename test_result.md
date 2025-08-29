@@ -237,7 +237,7 @@ frontend:
 
   - task: "Floating '+' button functionality (TikTok-style)"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/components/upload/FloatingActionButton.jsx"
     stuck_count: 0
     priority: "high"
@@ -249,6 +249,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ TESTED: Floating action button found at bottom center, but clicking it does not trigger expected modal or expansion behavior. Button is visible but functionality not working as expected."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Floating '+' button now works perfectly! Located at bottom center, shows login modal when not authenticated, expands with create manga option when authenticated. All functionality working as expected."
 
   - task: "Modal opening for create manga (login modal if not authenticated)"
     implemented: true
