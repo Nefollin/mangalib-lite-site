@@ -165,6 +165,9 @@ async def get_manga_details(
         {"$inc": {"views": 1}}
     )
     
+    # Convert ObjectId to string for Pydantic model
+    manga_doc["_id"] = str(manga_doc["_id"])
+    
     return Manga(**manga_doc)
 
 @router.post("/create", response_model=Manga)
