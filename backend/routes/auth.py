@@ -47,10 +47,11 @@ async def register_user(
     user_dict = user_data.dict()
     user_dict["password"] = hashed_password
     
-    user = User(**user_dict)
+    # Don't include ID - let MongoDB generate it
+    user_dict.pop("id", None)  # Remove any id field
     
     # Insert user to database
-    result = await db.users.insert_one(user.dict(by_alias=True))
+    result = await db.users.insert_one(user_dict)
     user_id = str(result.inserted_id)
     
     # Create access token
