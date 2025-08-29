@@ -178,13 +178,16 @@ async def create_manga(
     manga_dict = manga_data.dict()
     manga_dict["uploader_id"] = str(current_user.id)
     
-    manga = Manga(**manga_dict)
+    # Don't include ID - let MongoDB generate it
+    manga_dict.pop("id", None)  # Remove any id field
     
     # Insert to database
-    result = await db.manga.insert_one(manga.dict(by_alias=True))
+    result = await db.manga.insert_one(manga_dict)
     
     # Get created manga
     created_manga = await db.manga.find_one({"_id": result.inserted_id})
+    # Convert ObjectId to string for Pydantic model
+    created_manga["_id"] = str(created_manga["_id"])
     return Manga(**created_manga)
 
 @router.post("/{manga_id}/cover", response_model=SuccessResponse)
