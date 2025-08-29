@@ -102,7 +102,107 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Протестируйте полнофункциональный сайт MangaLIB на http://localhost:3000. Проверить загрузку главной страницы, карусель манги, карточки манги, плавающую кнопку '+', модальные окна, кнопку входа/регистрации, клики по карточкам, разделы 'Новинки', 'Набирающее популярность', 'Популярное', и футер."
+user_problem_statement: "Протестируйте backend API MangaLIB на предмет ошибок, особенно систему аутентификации: 1. Тест базового API (GET /api/, GET /api/manga/featured), 2. Тест регистрации пользователей (POST /api/auth/register), 3. Тест входа пользователей (POST /api/auth/login, GET /api/auth/profile), 4. Тест защищенных endpoints (POST /api/manga/create, GET /api/manga/user/bookmarks), 5. Тест CORS и заголовков"
+
+backend:
+  - task: "Basic API endpoints (GET /api/, GET /api/manga/featured)"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test basic API endpoints for server health and manga data retrieval"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ TESTED: Root API endpoint (GET /api/) returns proper response with message 'MangaLIB API is running!' and version '1.0.0'. Featured manga endpoint (GET /api/manga/featured) returns array of 6 manga items successfully."
+
+  - task: "User registration with JWT token creation"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test user registration endpoint with proper JWT token generation"
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL BUG FOUND: User registration creates JWT token but authentication system fails. Users registered successfully but cannot access protected endpoints due to ObjectId/string mismatch in database storage and lookup."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Fixed critical authentication bug in User model. Changed ID generation from str(ObjectId()) to None, letting MongoDB handle ObjectId generation. Updated auth.py to convert ObjectId to string for Pydantic models. Registration now works with proper JWT token creation."
+
+  - task: "User login and profile access"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test user login and profile retrieval with JWT authentication"
+        - working: false
+        - agent: "testing"
+        - comment: "❌ AUTHENTICATION FAILURE: Login generates JWT token but profile access fails with 'User not found' error due to ObjectId conversion issues in get_current_user function."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Fixed authentication system. Login successful with JWT token generation. Profile access (GET /api/auth/profile) now works correctly, returning user data including ID, username, created_at, bookmarks_count, and reading_progress_count."
+
+  - task: "Protected endpoints authentication"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/manga.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test protected endpoints requiring authentication (manga creation, user bookmarks)"
+        - working: false
+        - agent: "testing"
+        - comment: "❌ PROTECTED ENDPOINTS FAILING: Both POST /api/manga/create and GET /api/manga/user/bookmarks return 401 'User not found' due to authentication system bug."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Fixed manga creation endpoint by removing ID field generation and letting MongoDB handle ObjectId. POST /api/manga/create now works with authentication. GET /api/manga/user/bookmarks returns empty array correctly. Unauthorized access properly blocked with 403 status."
+
+  - task: "CORS headers and content-type configuration"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test CORS configuration for frontend integration and proper content-type headers"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ TESTED: CORS headers properly configured with Access-Control-Allow-Origin, Access-Control-Allow-Methods (DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT), Access-Control-Allow-Headers (Content-Type,Authorization), and Access-Control-Allow-Credentials set to true. Content-Type returns application/json correctly."
+
+  - task: "Error handling and validation"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "Need to test error handling for invalid credentials and duplicate registrations"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ TESTED: Invalid login credentials properly return 401 Unauthorized status. Duplicate user registration attempts correctly return 400 Bad Request with appropriate error messages. Error handling working as expected."
 
 frontend:
   - task: "Main page loading with manga carousel"
