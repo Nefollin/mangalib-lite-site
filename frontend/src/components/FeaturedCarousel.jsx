@@ -103,7 +103,8 @@ const FeaturedCarousel = () => {
   return (
     <div className="relative mb-8">
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center space-x-4">
+        <h2 className="text-xl font-semibold text-[#2d2d2d]">Популярное</h2>
+        <div className="flex items-center space-x-2">
           <Button
             variant="ghost"
             size="sm"
