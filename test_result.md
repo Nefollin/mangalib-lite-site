@@ -255,7 +255,7 @@ frontend:
 
   - task: "Modal opening for create manga (login modal if not authenticated)"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/components/upload/CreateMangaModal.jsx"
     stuck_count: 0
     priority: "high"
@@ -267,6 +267,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ TESTED: Related to floating action button issue - modal does not open when FAB is clicked. The modal component exists but is not triggered properly."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Modal system now works correctly! When not authenticated, clicking '+' button opens login modal. When authenticated, it expands and allows access to create manga modal. Full authentication flow tested successfully."
 
   - task: "Login/Registration button in header"
     implemented: true
