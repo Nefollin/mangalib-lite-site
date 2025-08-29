@@ -333,7 +333,7 @@ frontend:
 
   - task: "Carousel navigation buttons"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/components/FeaturedCarousel.jsx"
     stuck_count: 0
     priority: "medium"
@@ -342,6 +342,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ TESTED: Carousel navigation buttons (chevron left/right) not found or not working properly. Manga cards are displayed but navigation controls are missing."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ FIXED & TESTED: Carousel navigation buttons now working perfectly! Both left (←) and right (→) chevron buttons are visible and functional. Successfully tested clicking both navigation buttons."
 
 metadata:
   created_by: "testing_agent"
